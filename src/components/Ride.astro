@@ -1,0 +1,264 @@
+---
+import { DAYS, LEGS, MAP, START, project } from '../data/ride';
+
+const FIRST_SHOWN = 3;
+
+const pct = ([x, y]: [number, number]) =>
+  `left:${((x / MAP.width) * 100).toFixed(2)}%;top:${((y / MAP.height) * 100).toFixed(2)}%`;
+
+const places = [
+  { name: 'Eindhoven', at: project(START), side: 'above-start', always: true },
+  { name: 'Cologne', at: LEGS[0].end, side: 'right' },
+  { name: 'Frankfurt', at: LEGS[2].end, side: 'above', always: true },
+  { name: 'Würzburg', at: LEGS[4].end, side: 'below' },
+  { name: 'Bamberg', at: LEGS[5].end, side: 'right' },
+  { name: 'Regensburg', at: LEGS[7].end, side: 'below', always: true },
+  { name: 'Pilsen', at: LEGS[8].end, side: 'right-below' },
+  { name: 'Finish', at: LEGS[9].end, side: 'above-end', always: true },
+];
+
+// Which leg and note show for the picked day. Generated so the picker needs no JavaScript.
+const rules = DAYS.map((_, i) => {
+  const picked = `.ride:has(#ride-day-${i + 1}:checked)`;
+  return `${picked} .leg-${i + 1}{stroke:var(--accent);stroke-width:2.75}${picked} .note-${i + 1}{visibility:visible}`;
+}).join('');
+---
+
+<div class="ride">
+  <div class="intro"><slot /></div>
+
+  <div class="map" aria-hidden="true">
+    <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`}>
+      {LEGS.map((leg, i) => <path class={`leg leg-${i + 1}`} d={leg.d} />)}
+      {[project(START), ...LEGS.map((leg) => leg.end)].map(([x, y]) => <circle cx={x} cy={y} r="3" />)}
+    </svg>
+    {
+      places.map((p) => (
+        <span class:list={['place', p.side, { always: p.always }]} style={pct(p.at)}>
+          {p.name}
+        </span>
+      ))
+    }
+  </div>
+
+  <div class="diary">
+    <fieldset>
+      <legend>Day</legend>
+      {
+        DAYS.map((day, i) => (
+          <label>
+            <input
+              type="radio"
+              name="ride-day"
+              id={`ride-day-${i + 1}`}
+              checked={i + 1 === FIRST_SHOWN}
+              aria-label={`Day ${i + 1}, to ${day.to}`}
+            />
+            <span>{i + 1}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <div class="notes" role="status">
+      {
+        DAYS.map((day, i) => (
+          <blockquote class={`note note-${i + 1}`}>
+            <p>“{day.note}”</p>
+            <footer>to {day.to}</footer>
+          </blockquote>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style is:inline set:html={rules}></style>
+
+<style>
+  .ride {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .map {
+    position: relative;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .leg {
+    fill: none;
+    stroke: var(--route);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: stroke 250ms;
+  }
+
+  circle {
+    r: 6px;
+    fill: var(--soft);
+  }
+
+  .place {
+    position: absolute;
+    display: none;
+    font-size: var(--small);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--soft);
+  }
+
+  .place.always {
+    display: block;
+  }
+
+  .right {
+    transform: translate(0.75rem, -65%);
+  }
+  .right-below {
+    transform: translate(0.6rem, 40%);
+  }
+  .above {
+    transform: translate(-50%, -190%);
+  }
+  .above-start {
+    transform: translate(-0.35rem, -190%);
+  }
+  .above-end {
+    transform: translate(-85%, -190%);
+  }
+  .below {
+    transform: translate(-50%, 100%);
+  }
+
+  fieldset {
+    display: flex;
+    align-items: center;
+    gap: clamp(0rem, 0.4vw, 0.125rem);
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border: 0;
+    color: var(--soft);
+    font-size: var(--small);
+  }
+
+  legend {
+    float: left;
+    padding: 0;
+    margin-right: 0.35rem;
+  }
+
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background 150ms,
+      color 150ms;
+  }
+
+  @media (pointer: coarse) {
+    label {
+      height: 2.5rem;
+    }
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  label:hover {
+    color: var(--bright);
+  }
+
+  label:has(:checked) {
+    background: var(--marker);
+    color: var(--marker-ink);
+  }
+
+  label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .notes {
+    display: grid;
+  }
+
+  .note {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    margin: 0;
+  }
+
+  .note p {
+    margin: 0;
+    max-width: 24em;
+    color: var(--bright);
+    font-size: var(--large);
+    line-height: 1.45;
+  }
+
+  .note footer {
+    margin-top: 0.35rem;
+    color: var(--soft);
+    font-size: var(--small);
+  }
+
+  @media (min-width: 40rem) {
+    .place {
+      display: block;
+    }
+
+    circle {
+      r: 3.5px;
+    }
+  }
+
+  /* The route leaves two empty corners. Once they're big enough, the text sits in them. */
+  @media (min-width: 70rem) {
+    .ride {
+      grid-template: 'map' / 1fr;
+      gap: 0;
+    }
+
+    .map,
+    .intro,
+    .diary {
+      grid-area: map;
+    }
+
+    .intro {
+      justify-self: end;
+      align-self: start;
+      width: 47%;
+      z-index: 1;
+    }
+
+    .diary {
+      align-self: end;
+      justify-self: start;
+      width: 37%;
+      z-index: 1;
+    }
+
+    circle {
+      r: 3px;
+    }
+  }
+</style>

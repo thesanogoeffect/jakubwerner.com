@@ -1,0 +1,121 @@
+---
+// Question 455 and its counters, from the quiz's public stats snapshot (21 Dec 2026).
+const answered = 198;
+const correct = 78;
+const options = [
+  { id: 'pos-reinforcement', label: 'positive reinforcement' },
+  { id: 'neg-reinforcement', label: 'negative reinforcement', right: true },
+  { id: 'pos-punishment', label: 'positive punishment' },
+  { id: 'neg-punishment', label: 'negative punishment' },
+];
+---
+
+<figure>
+  <form class="question" autocomplete="off">
+    <fieldset>
+      <legend>Using an alarm to get out of bed in the morning is an example of:</legend>
+      {
+        options.map((o) => (
+          <label class:list={{ right: o.right }}>
+            <input type="radio" name="alarm" value={o.id} />
+            <span>{o.label}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <div class="result" role="status">
+      <p class="before">Pick one.</p>
+      <p class="after">
+        {correct} of {answered} students got this right. The alarm is unpleasant and getting up makes
+        it stop. Taking something away to encourage a behaviour is negative reinforcement.
+      </p>
+    </div>
+  </form>
+</figure>
+
+<style>
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 0.75rem;
+    color: var(--bright);
+    font-size: var(--large);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-inline: -0.75rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+
+  label:hover {
+    background: var(--surface);
+  }
+
+  input {
+    appearance: none;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    border: 1.5px solid var(--accent-quiet);
+    border-radius: 50%;
+  }
+
+  input:checked {
+    border-color: var(--soft);
+    background: radial-gradient(circle, var(--soft) 42%, transparent 46%);
+  }
+
+  .result {
+    display: grid;
+    margin-top: 0.9rem;
+    color: var(--soft);
+    font-size: 1rem;
+  }
+
+  /* Both lines share a cell, so answering doesn't move the page. */
+  .result p {
+    grid-area: 1 / 1;
+    margin: 0;
+    max-width: 36em;
+  }
+
+  .after {
+    visibility: hidden;
+  }
+
+  .question:has(:checked) .before {
+    visibility: hidden;
+  }
+
+  .question:has(:checked) .after {
+    visibility: visible;
+  }
+
+  .question:has(:checked) .right span {
+    padding: 0.12em 0.3em;
+    margin: -0.12em -0.3em;
+    border-radius: 0.2em;
+    background: var(--marker);
+    color: var(--marker-ink);
+  }
+
+  label:not(.right):has(:checked) span {
+    color: var(--soft);
+    text-decoration: line-through;
+    text-decoration-color: var(--accent-quiet);
+  }
+</style>

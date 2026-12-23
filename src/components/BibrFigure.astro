@@ -1,0 +1,46 @@
+---
+// Paper and output both come from `bibr chew --sample` (see the bibr README).
+---
+
+<figure class="bibr">
+  <div class="paper" aria-label="Excerpt from the sample paper">
+    <p class="paper-title">The Coefficient of Rodential Efficiency: A Synthetic Benchmark</p>
+    <p class="paper-authors">Ada Vole and Boris Capybarov</p>
+    <p>
+      We introduce the Coefficient of Rodential Efficiency (CRE), a fully synthetic benchmark
+      statistic invented for software-testing purposes. Using simulated burrowing-agent
+      trajectories across four experimental groups, CRE separates the groups with a reported effect
+      size of <mark>d&nbsp;=&nbsp;0.82</mark>. No real animals, participants, or data were involved.
+    </p>
+  </div>
+  <pre class="record" tabindex="0" aria-label="The record bibr writes for that statistic"><code>"stat": [&#123;
+  "stat_id": 1,
+  "text_id": 3,
+  "start": 134, "end": 142,
+  "verbatim": <mark>"d = 0.82"</mark>,
+  "lhs": "d", "comp": "=",
+  "rhs": "0.82"
+&#125;]</code></pre>
+  <figcaption>
+    From <code>bibr chew --sample</code>. The paper is fake, the output isn’t.
+  </figcaption>
+</figure>
+
+<style>
+  .paper {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .record {
+    margin: 0;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(1.25rem, 3.5vw, 2rem);
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 0.625rem 0.625rem;
+    background: var(--surface);
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--soft);
+  }
+</style>

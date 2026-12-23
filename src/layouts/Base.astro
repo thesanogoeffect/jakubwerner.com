@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import sansUrl from '@fontsource-variable/cabin/files/cabin-latin-wght-normal.woff2?url';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  noindex?: boolean;
+}
+
+const { title = SITE.title, description = SITE.description, path = '/', noindex = false } = Astro.props;
+const canonical = new URL(path, SITE.url).toString();
+const ogImage = new URL('/og.png', SITE.url).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#191c1f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Dark unless the visitor switched to light before.
+      try {
+        if (localStorage.getItem('jw-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <main><slot /></main>
+
+    <footer class="colophon">
+      <p>
+        Set in Cabin and Libron. No cookies, no tracking.
+      </p>
+      <button type="button" id="theme" hidden>Switch to light</button>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const button = document.getElementById('theme');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const sync = () => {
+          const light = root.dataset.theme === 'light';
+          button.textContent = light ? 'Switch to dark' : 'Switch to light';
+          meta.content = light ? '#f5f6f5' : '#191c1f';
+        };
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('jw-theme', next);
+          } catch {}
+          sync();
+        });
+        sync();
+      })();
+    </script>
+  </body>
+</html>
