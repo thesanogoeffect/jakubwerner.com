@@ -1,0 +1,68 @@
+---
+// Sentences are from "To Err is Human", Metacheck's demo paper.
+// Messages are quoted from the example report in the Metacheck docs.
+const findings = [
+  { flagged: 'marginally significantly', message: 'You described 2 effects with terms related to ‘marginally significant’.' },
+  { flagged: 'p = 0.152', message: '1 possible error in t-tests or F-tests' },
+  { flagged: 'p > .05', message: 'We found 1 imprecise p value out of 3 detected p values.' },
+];
+---
+
+<figure>
+  <div class="review">
+    <div class="paper" aria-label="Excerpt from the demo paper">
+      <p>
+        On average researchers in the experimental condition found the app
+        <mark>marginally significantly</mark> more useful (M = 5.06) than researchers in the control
+        condition found the checklist (M = 4.5), t(97.2) = -1.96, <mark>p&nbsp;=&nbsp;0.152</mark>. There was no
+        effect of experience on the reduction in errors when using the tool (<mark>p&nbsp;&gt;&nbsp;.05</mark>),
+        as the correlation was non-significant.
+      </p>
+    </div>
+    <dl>
+      {
+        findings.map((f) => (
+          <div>
+            <dt>{f.flagged}</dt>
+            <dd>{f.message}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <figcaption>
+    Three of the findings for <cite>To Err is Human</cite>, a demo paper we filled with mistakes on
+    purpose.
+  </figcaption>
+</figure>
+
+<style>
+  .review {
+    display: grid;
+    gap: 1.75rem 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .review {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+  }
+
+  dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  dt {
+    font-family: var(--serif);
+    color: var(--marker-ink);
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,185 @@
+---
+// Short lines in the left margin, one per section. The one you're on is longer and solid.
+const sections = [
+  { id: 'top', label: 'Top' },
+  { id: 'bibr', label: 'bibr' },
+  { id: 'metacheck', label: 'Metacheck' },
+  { id: 'ride', label: 'Ride' },
+  { id: 'quiz', label: 'Quiz' },
+  { id: 'runebeard', label: 'More' },
+];
+---
+
+<nav class="section-lines" aria-label="Sections">
+  {sections.map((s) => <a href={`#${s.id}`}><span>{s.label}</span></a>)}
+</nav>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.section-lines a')];
+  const targets = links.map((link) => document.querySelector<HTMLElement>(link.hash)!);
+
+  // A section you jumped to stays selected until you scroll away from it. Near the end
+  // of the page it may not be able to reach the top of the window.
+  let jumpedTo = -1;
+  let landing = 0;
+  let landed = false;
+
+  const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+
+  const jump = (index: number) => {
+    jumpedTo = index;
+    if (index < 0) return;
+    const target = targets[index];
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop);
+    const top = target.getBoundingClientRect().top + scrollY - margin;
+    landing = Math.min(maxScroll(), Math.max(0, top));
+    landed = Math.abs(scrollY - landing) < 2;
+  };
+
+  const followJump = () => {
+    if (jumpedTo < 0) return;
+    const off = Math.abs(scrollY - landing);
+    if (off < 2) landed = true;
+    else if (landed && off > 8) jumpedTo = -1;
+  };
+
+  const readingAt = () => {
+    const left = maxScroll() - scrollY;
+    const reach = innerHeight * 0.35;
+    // The reading line sits a third of the way down, then drops to the bottom of the
+    // window over the last stretch so the final section gets its turn.
+    const drop = Math.min(1, Math.max(0, 1 - left / reach));
+    const line = reach + (innerHeight - reach) * drop;
+    return Math.max(0, targets.findLastIndex((t) => t.getBoundingClientRect().top <= line));
+  };
+
+  const update = () => {
+    followJump();
+    const current = jumpedTo >= 0 ? jumpedTo : readingAt();
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+
+  // Scrolling by hand mid-jump cancels it.
+  for (const type of ['wheel', 'touchmove']) {
+    addEventListener(type, () => (jumpedTo = -1), { passive: true });
+  }
+
+  // Covers the links in the opening paragraph too.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    jump(targets.findIndex((t) => `#${t.id}` === link.hash));
+    queue();
+  });
+
+  addEventListener('scroll', queue, { passive: true });
+  // Resizing can shift the page; that isn't scrolling away.
+  addEventListener('resize', () => {
+    if (landed) landing = scrollY;
+    queue();
+  });
+  update();
+</script>
+
+<style>
+  .section-lines {
+    display: none;
+  }
+
+  @media (min-width: 64rem) and (min-height: 30rem) {
+    .section-lines {
+      position: fixed;
+      z-index: 2;
+      /* Stay beside the text column on wide screens, not at the window's edge. */
+      left: max(0px, 50vw - 42rem);
+      top: 50%;
+      translate: 0 -50%;
+      display: grid;
+    }
+  }
+
+  @media print {
+    .section-lines {
+      display: none;
+    }
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    width: 3rem;
+    height: 1.75rem;
+    padding-left: 1rem;
+    color: var(--soft);
+    font-size: var(--small);
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  a::before {
+    content: '';
+    flex: none;
+    width: 0.875rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent-quiet);
+    transition:
+      width 200ms,
+      background 200ms;
+  }
+
+  a:hover {
+    color: var(--bright);
+  }
+
+  a:hover::before {
+    width: 1.25rem;
+    background: var(--accent);
+  }
+
+  a[aria-current] {
+    color: var(--accent);
+  }
+
+  a[aria-current]::before {
+    width: 1.75rem;
+    background: var(--accent);
+  }
+
+  span {
+    position: absolute;
+    left: 3rem;
+    padding: 0.3rem 0.45rem;
+    border-radius: 0.375rem;
+    background: var(--ground);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+
+  a:hover span,
+  a:focus-visible span {
+    opacity: 1;
+  }
+
+  /* With enough margin, show every name at once. */
+  @media (min-width: 82rem) {
+    .section-lines:is(:hover, :focus-within) span {
+      opacity: 1;
+    }
+  }
+</style>

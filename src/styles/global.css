@@ -1,0 +1,315 @@
+/* Latin subsets only, served from this site. */
+@font-face {
+  font-family: 'Source Sans';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Sans';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Serif';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Code';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2') format('woff2');
+}
+
+/*
+  Neutral surfaces and one accent. The accent marks what's current, selected or
+  clickable, and nothing else.
+  Sans is me, serif is a paper, mono is a machine.
+*/
+:root {
+  color-scheme: dark;
+  --ground: #191c1f;
+  --surface: #212528;
+  --bright: #e6e8e8;
+  --text: #c4c9cb;
+  --soft: #8f999d;
+  --line: #30373a;
+  --route: #68747a;
+  --accent: #e6bf6a;
+  --accent-quiet: color-mix(in srgb, var(--accent) 50%, transparent);
+  --marker: color-mix(in srgb, var(--accent) 20%, transparent);
+  --marker-ink: color-mix(in srgb, var(--accent) 50%, var(--bright));
+
+  --sans: 'Source Sans', system-ui, sans-serif;
+  --serif: 'Source Serif', Georgia, serif;
+  --mono: 'Source Code', ui-monospace, Menlo, monospace;
+
+  --small: 0.9375rem;
+  --body: 1.125rem;
+  --large: clamp(1.25rem, 1.2rem + 0.25vw, 1.375rem);
+  --lead: clamp(1.3125rem, 1.2rem + 0.55vw, 1.625rem);
+  --name: clamp(2rem, 1.75rem + 1.1vw, 2.75rem);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: #f5f6f5;
+  --surface: #ffffff;
+  --bright: #1f2629;
+  --text: #3f484c;
+  --soft: #626e73;
+  --line: #dfe3e2;
+  --route: #a3adb0;
+  --accent: #8a6414;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0 auto;
+  max-width: 74rem;
+  padding: clamp(2.5rem, 8vw, 6.5rem) clamp(1.375rem, 5vw, 4rem) 3rem;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--body);
+  line-height: 1.6;
+  text-wrap: pretty;
+  /* macOS thickens light text on dark; this keeps it at its drawn weight. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--marker-ink);
+}
+
+mark {
+  padding: 0.12em 0.25em;
+  margin-inline: -0.05em;
+  border-radius: 0.2em;
+  background: var(--marker);
+  color: var(--marker-ink);
+  hyphens: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent-quiet);
+  text-underline-offset: 0.25em;
+  transition:
+    color 150ms,
+    text-decoration-color 150ms;
+}
+
+a:hover {
+  color: var(--marker-ink);
+  text-decoration-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--bright);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--name);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--large);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0.75rem 0 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+pre code {
+  font-size: 1em;
+}
+
+figure {
+  margin: 0;
+  min-width: 0;
+}
+
+figcaption {
+  margin-top: 1rem;
+  color: var(--soft);
+  font-size: var(--small);
+}
+
+section {
+  margin-top: clamp(5rem, 10vw, 8.5rem);
+  scroll-margin-top: 3rem;
+}
+
+/* "Top" means the top of the page, not the top of the heading. */
+#top {
+  scroll-margin-top: 10rem;
+}
+
+.lead {
+  max-width: 35em;
+  margin-top: 1.25rem;
+  font-size: var(--lead);
+  line-height: 1.5;
+}
+
+.contact,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+  color: var(--accent);
+}
+
+.contact {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links {
+  margin-top: 1.1rem;
+}
+
+.work {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.text {
+  max-width: 34em;
+}
+
+@media (min-width: 60rem) {
+  .work {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 6vw, 5.5rem);
+  }
+}
+
+/* An excerpt from a paper, wherever one appears. */
+.paper {
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.paper p {
+  margin: 0;
+}
+
+.paper .paper-title {
+  color: var(--bright);
+  font-size: 1.12em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.paper .paper-authors {
+  margin: 0.2rem 0 1rem;
+  color: var(--soft);
+}
+
+.pair {
+  display: grid;
+  column-gap: clamp(3rem, 6vw, 5.5rem);
+}
+
+.pair p {
+  max-width: 30em;
+}
+
+@media (min-width: 48rem) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(5rem, 10vw, 8.5rem);
+  color: var(--soft);
+  font-size: var(--small);
+}
+
+.colophon p {
+  margin: 0;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent-quiet);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--marker-ink);
+}

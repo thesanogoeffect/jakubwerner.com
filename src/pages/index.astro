@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import BibrFigure from '../components/BibrFigure.astro';
+import MetacheckFigure from '../components/MetacheckFigure.astro';
+import QuizFigure from '../components/QuizFigure.astro';
+import Ride from '../components/Ride.astro';
+import SectionLines from '../components/SectionLines.astro';
+import { CONTACT } from '../data/site';
+---
+
+<Base>
+  <SectionLines />
+
+  <header class="opening" id="top">
+    <h1>Jakub Werner</h1>
+    <p class="lead">
+      I write software that reads scientific papers: <a href="#bibr">one tool</a> turns them into
+      data, <a href="#metacheck">another</a> looks for what they got wrong. I’ve also made
+      <a href="#quiz">a quiz</a> where students have answered 207,784 questions, and cycled
+      <a href="#ride">1,033 km to a wedding</a>.
+    </p>
+    <ul class="contact">
+      {CONTACT.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+    </ul>
+  </header>
+
+  <section class="work" id="bibr">
+    <div class="text">
+      <h2>bibr</h2>
+      <p>
+        Short for bibliography rodent. It turns a paper (PDF, Word, JATS, HTML or ePub) into
+        structured data: sentences, tables, references, statistics. Every statistic keeps its
+        address, so you can follow it back to the sentence it came from.
+      </p>
+      <p>
+        It runs on a laptop and needs no API key. It’s still in alpha, so check the important bits
+        against the paper.
+      </p>
+      <p class="links">
+        <a href="https://bibr.org">bibr.org</a>
+        <a href="https://try.bibr.org">Try it online</a>
+        <a href="https://github.com/scienceverse/bibr">Source</a>
+      </p>
+    </div>
+    <BibrFigure />
+  </section>
+
+  <section class="work" id="metacheck">
+    <div class="text">
+      <h2>Metacheck</h2>
+      <p>
+        Checks a manuscript for the things authors forget or get wrong: inexact <i>p</i> values, missing
+        effect sizes, statistics that don’t add up, citations of retracted papers.
+      </p>
+      <p>
+        I’m one of the authors of the R package, with Lisa DeBruine, Cristian Mesquida and Daniël
+        Lakens. I’m also porting it to Python, testing every module against the original.
+      </p>
+      <p class="links">
+        <a href="https://www.scienceverse.org/metacheck/">About Metacheck</a>
+        <a href="https://github.com/scienceverse/metacheck">R source</a>
+        <a href="https://github.com/scienceverse/pytacheck">Python source</a>
+      </p>
+    </div>
+    <MetacheckFigure />
+  </section>
+
+  <section id="ride">
+    <Ride>
+      <h2>Czeching In 4 Love</h2>
+      <p>
+        My best friend got married in May 2025 and I was the best man, so I cycled there from
+        Eindhoven. It took ten days. On the way I collected wishes for the couple from friends,
+        family and strangers.
+      </p>
+      <p>
+        The site with the wishes is offline for now. I’m rebuilding it as an archive.
+      </p>
+      <p class="links">
+        <a href="https://www.polarsteps.com/thesanogoeffect/17713885-8-days-for-love">Trip diary</a>
+      </p>
+    </Ride>
+  </section>
+
+  <section class="work" id="quiz">
+    <div class="text">
+      <h2>Study quiz</h2>
+      <p>
+        Exam practice for psychology students at TU Eindhoven. It started with Introduction to
+        Psychology &amp; Technology and was developed for three courses. We’ve been in talks with the
+        university about adopting it.
+      </p>
+      <p>
+        After each question you see how everyone else did. That also shows which questions are
+        broken: when fewer people get one right than would by guessing, the answer key is usually
+        wrong.
+      </p>
+      <p class="links">
+        <a href="https://quiz.jakubwerner.com/ipt/">Take the quiz</a>
+        <a href="https://github.com/thesanogoeffect/quiz">Source</a>
+      </p>
+    </div>
+    <QuizFigure />
+  </section>
+
+  <div class="pair">
+    <section id="runebeard">
+      <h2>Runebeard</h2>
+      <p>
+        A word game about dwarves. You forge words from rune stones, and your beard grows with every
+        one. Coming soon, now in closed testing.
+      </p>
+      <p class="links"><a href="https://runebeard.com">runebeard.com</a></p>
+    </section>
+    <section id="forejt">
+      <h2>Forejt</h2>
+      <p>
+        A match calendar for FC Forejt, a five-a-side football team in Prague. It reads the league’s
+        website and keeps the fixtures in your phone’s calendar.
+      </p>
+      <p class="links">
+        <a href="https://thesanogoeffect.github.io/forejt/">Calendar</a>
+        <a href="https://github.com/thesanogoeffect/forejt">Source</a>
+      </p>
+    </section>
+  </div>
+</Base>
