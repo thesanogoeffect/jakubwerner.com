@@ -8,13 +8,10 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/cabin':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/source-code-pro':
-        specifier: ^5.3.2
-        version: 5.3.2
-      '@fontsource-variable/source-sans-3':
-        specifier: ^5.3.2
-        version: 5.3.2
-      '@fontsource-variable/source-serif-4':
         specifier: ^5.3.2
         version: 5.3.2
       astro:
@@ -438,14 +435,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource-variable/cabin@5.3.1':
+    resolution: {integrity: sha512-OFk9NLjhctOfochOr8siuQ+27wl7J0xffgJlZXj71/QxOhP6WUByTM5o+oJnlr4F1wP1OkyPYYn05yM4KIVQ/w==}
+
   '@fontsource-variable/source-code-pro@5.3.2':
     resolution: {integrity: sha512-d5aBcYiBCGDznB0+IHHCr21nhSBNM21BlhP4oD4Bu1h9TotB2Cwma4YYC3kKp8tAZXh/siMZ/sseOBvTOGMBAQ==}
-
-  '@fontsource-variable/source-sans-3@5.3.2':
-    resolution: {integrity: sha512-G1t3yt64PlbNXspYNxXe3chh/cv6K1gTOmV36MCaDkmfTyNOaUB7Aqhs/ceUlOxIDvn1rOpwV2eViE/ke+F+Gw==}
-
-  '@fontsource-variable/source-serif-4@5.3.2':
-    resolution: {integrity: sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2332,11 +2326,9 @@ snapshots:
   '@esbuild/win32-x64@0.27.7':
     optional: true
 
+  '@fontsource-variable/cabin@5.3.1': {}
+
   '@fontsource-variable/source-code-pro@5.3.2': {}
-
-  '@fontsource-variable/source-sans-3@5.3.2': {}
-
-  '@fontsource-variable/source-serif-4@5.3.2': {}
 
   '@img/colour@1.1.0':
     optional: true
